@@ -1,0 +1,7 @@
+backup_before_fixes/
+scratch/
+scratch_analyze.js
+*.bak
+node_modules/
+.DS_Store
+Thumbs.db
