@@ -8035,80 +8035,6 @@
             </ul>
           </section>
           
-            <!-- 1. Code Architecture & Dependency Map (Understand Anything Pattern) -->
-            <section class="card about-card" aria-labelledby="codeMapTitle" style="border:1.5px solid #c9e0d1;background:#fbfdfb">
-              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
-                <div style="display:flex;align-items:center;gap:8px">
-                  <span style="display:grid;width:32px;height:32px;place-items:center;border-radius:10px;background:#dcf2e3;color:var(--green)">
-                    ${icon('layers', 17)}
-                  </span>
-                  <div>
-                    <h2 id="codeMapTitle" style="font-size:15px;margin:0;font-weight:700">خريطة هيكل وترابط الكود (Architecture Map)</h2>
-                    <p style="font-size:10.5px;color:var(--muted);margin:1px 0 0">نمط الفهم البصري لترابط مكونات المشروع</p>
-                  </div>
-                </div>
-                <span class="badge badge-green" style="font-size:9.5px;font-weight:700">5 وحدات مترابطة</span>
-              </div>
-
-              <!-- Interactive Node Graph Simulation -->
-              <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:10px;margin:14px 0">
-                <div style="padding:12px;border:1px solid #d5e6dc;border-radius:12px;background:#fff;box-shadow:var(--shadow-xs)">
-                  <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;color:var(--deep)">
-                    ${icon('database', 13)} محرك البيانات والمحفظة
-                  </div>
-                  <p style="font-size:10px;color:var(--muted);margin:4px 0 6px">إدارة رصيد الوقت، الحجز (Hold)، وسجل المعاملات.</p>
-                  <span style="font-size:9px;color:var(--green);font-weight:600">➔ يغذي: الجلسات وغرفة الفيديو</span>
-                </div>
-
-                <div style="padding:12px;border:1px solid #d5e6dc;border-radius:12px;background:#fff;box-shadow:var(--shadow-xs)">
-                  <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;color:var(--deep)">
-                    ${icon('video', 13)} غرفة الفيديو والمؤقت
-                  </div>
-                  <p style="font-size:10px;color:var(--muted);margin:4px 0 6px">مكالمة مرئية، مؤقت مناصفة 50/50 ورنين صوتي.</p>
-                  <span style="font-size:9px;color:var(--green);font-weight:600">➔ يرتبط بـ: تسوية الوقت المباشرة</span>
-                </div>
-
-                <div style="padding:12px;border:1px solid #d5e6dc;border-radius:12px;background:#fff;box-shadow:var(--shadow-xs)">
-                  <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:11.5px;color:var(--deep)">
-                    ${icon('safety', 13)} الحماية والأمان (CSP)
-                  </div>
-                  <p style="font-size:10px;color:var(--muted);margin:4px 0 6px">حماية من XSS، تعقيم المدخلات، ومنع الحقن.</p>
-                  <span style="font-size:9px;color:var(--green);font-weight:600">➔ يحمي: كافة النماذج ومسارات الرابط</span>
-                </div>
-              </div>
-            </section>
-
-            <!-- 2. Server Hardening Checklist (From Abdelrahman Server Video) -->
-            <section class="card about-card" aria-labelledby="serverSecTitle" style="border:1.5px solid #e2ded4;background:#fffefb">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
-                <span style="display:grid;width:32px;height:32px;place-items:center;border-radius:10px;background:#faead0;color:#9b651d">
-                  ${icon('lock', 16)}
-                </span>
-                <div>
-                  <h2 id="serverSecTitle" style="font-size:15px;margin:0;font-weight:700">دليل تحصين السيرفر الجديد (Server Hardening)</h2>
-                  <p style="font-size:10.5px;color:var(--muted);margin:1px 0 0">أهم الإجراءات الموصى بها فور حجز السيرفر للحماية من الروبوتات</p>
-                </div>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-                <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;background:#f7f6f1;font-size:11px">
-                  <span style="color:#2a7458">${icon('checkCircle', 13)}</span>
-                  <span><strong>إيقاف دخول root:</strong> إنشاء مستخدم بصلاحيات sudo وتعطيل PermitRootLogin.</span>
-                </div>
-                <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;background:#f7f6f1;font-size:11px">
-                  <span style="color:#2a7458">${icon('checkCircle', 13)}</span>
-                  <span><strong>مفاتيح SSH:</strong> إيقاف PasswordAuthentication والاعتماد كلياً على SSH Keys.</span>
-                </div>
-                <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;background:#f7f6f1;font-size:11px">
-                  <span style="color:#2a7458">${icon('checkCircle', 13)}</span>
-                  <span><strong>جدار الحماية (UFW):</strong> تفعيل الجدار وحصر المنافذ المفتوحة وتغيير المنفذ 22.</span>
-                </div>
-                <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;background:#f7f6f1;font-size:11px">
-                  <span style="color:#2a7458">${icon('checkCircle', 13)}</span>
-                  <span><strong>أداة Fail2ban:</strong> حظر عناوين IP التي تحاول تسجيل الدخول العشوائي آلياً.</span>
-                </div>
-              </div>
-            </section>
-
             <section class="card about-card" aria-labelledby="aboutRealTitle">
             <h2 id="aboutRealTitle">${esc(t('about.realTitle'))}</h2>
             <p>${esc(t('about.realDesc'))}</p>
@@ -8422,18 +8348,21 @@
           }
           case 'room-add-friend': {
             event.preventDefault();
-            const friendName = prompt('أدخل اسم العضو أو الزميل لإضافته:');
-            if (friendName && friendName.trim()) {
-              roomState.friends.push({
-                id: 'f' + Date.now(),
-                name: friendName.trim(),
-                avatar: friendName.trim().charAt(0) || 'ع',
-                status: 'online',
-                role: 'مشارك جديد'
-              });
-              toast('تمت إضافة العضو بنجاح');
-              renderApp();
-            }
+            showModal(
+              'إضافة عضو للغرفة',
+              'أدخل اسم العضو أو الزميل لإضافته إلى قائمة المتصلين.',
+              `<form data-form="add-friend" novalidate>
+                <div class="field">
+                  <label for="friendNameInput">الاسم</label>
+                  <input type="text" id="friendNameInput" name="friendName" class="input" maxlength="60" placeholder="مثال: خالد العتيبي" required>
+                </div>
+                <div id="addFriendErrors" class="form-error" aria-live="polite" style="margin-top:8px"></div>
+                <div class="modal-actions" style="margin-top:14px">
+                  <button type="button" class="btn btn-soft" data-close-modal>${esc(t('cancel'))}</button>
+                  <button type="submit" class="btn btn-green">إضافة</button>
+                </div>
+              </form>`
+            );
             return;
           }
           case 'room-send-chat-btn': {
@@ -8446,7 +8375,7 @@
             roomState.chatMessages.push({
               id: 'cm' + Date.now(),
               sender: 'self',
-              name: 'سلمى الزهراني',
+              name: db.profile.name,
               text: text,
               time: timeStr
             });
@@ -8526,10 +8455,46 @@
       event.preventDefault();
       if (form.dataset.form === 'request') submitRequestForm(form);
       if (form.dataset.form === 'report') submitReportForm(form);
+      if (form.dataset.form === 'add-friend') {
+        const name = sanitizeInput(form.elements.friendName?.value || '', 60);
+        const errEl = document.getElementById('addFriendErrors');
+        if (!name) {
+          if (errEl) errEl.textContent = 'يرجى إدخال اسم صحيح.';
+          return;
+        }
+        roomState.friends.push({
+          id: 'f' + Date.now(),
+          name,
+          avatar: name.charAt(0) || 'ع',
+          status: 'online',
+          role: 'مشارك جديد'
+        });
+        closeModal();
+        toast('تمت إضافة العضو بنجاح');
+        renderApp();
+      }
     });
     document.addEventListener('keydown', event => {
+      const modalRoot = document.getElementById('modalRoot');
+      const modalOpen = modalRoot && modalRoot.innerHTML.trim().length > 0;
+      if (event.key === 'Tab' && modalOpen) {
+        const focusables = [...modalRoot.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter(el => el.offsetParent !== null);
+        if (focusables.length > 0) {
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+        return;
+      }
       if (event.key !== 'Escape') return;
-      if (document.getElementById('modalRoot').innerHTML.trim()) { closeModal(); return; }
+      if (modalOpen) { closeModal(); return; }
       if (!document.getElementById('langMenu').hidden) { closeLangMenu(); document.getElementById('langButton').focus(); return; }
       closeSidebar();
     });
