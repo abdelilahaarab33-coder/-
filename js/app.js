@@ -627,7 +627,7 @@ const app = {
     const title = i18n.localize(s.title);
     const instructor = i18n.localize(s.instructor.name);
     const text = encodeURIComponent(`🎓 تعلّم "${title}" مع ${instructor} على منصة مَهارة!\n⏱️ التكلفة: ${s.hours} ساعة فقط من بنك وقتك.\nhttps://maharah.app`);
-    window.open(`https://wa.me/?text=${text}`, '_blank');
+    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
   },
 
   shareSessionWhatsApp(sessionId) {
@@ -635,7 +635,7 @@ const app = {
     if (!s) return;
     const title = i18n.localize(s.skillTitle);
     const text = encodeURIComponent(`📅 حجزت جلسة "${title}" على منصة مَهارة لتبادل المهارات!\n⏱️ المدة: ${s.hours} ساعة — جربها مجاناً.\nhttps://maharah.app`);
-    window.open(`https://wa.me/?text=${text}`, '_blank');
+    window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
   },
 
   toggleModal(id, show) {
