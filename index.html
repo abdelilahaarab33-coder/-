@@ -4,9 +4,8 @@
 <head>
   <!-- Security Hardening: Content Security Policy & Origin Protection -->
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net data: blob:; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; connect-src 'self' https:;">
+    content="default-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https: blob:; connect-src 'self' https:;">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,7 +20,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Tifinagh&family=Readex+Pro:wght@400;500;600;700&display=swap"
     rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     :root {
       --bg: #f6f4ed;
@@ -5475,8 +5473,8 @@
           { id: 't-901', type: 'grant', amount: 200, date: dateFromNow(-12) },
           { id: 't-902', type: 'spend', amount: -45, skillId: 'ui', date: dateFromNow(-6) },
           { id: 't-903', type: 'reward', amount: 20, date: dateFromNow(-6) },
-          { id: 't-904', type: 'hold', amount: -40, skillId: 'guitar', date: dateFromNow(-1) },
-          { id: 't-905', type: 'hold', amount: -30, skillId: 'calligraphy', date: dateFromNow(0) }
+          { id: 't-904', type: 'hold', amount: -40, skillId: 'guitar', sessionId: 's-1042', date: dateFromNow(-1) },
+          { id: 't-905', type: 'hold', amount: -30, skillId: 'calligraphy', sessionId: 's-1043', date: dateFromNow(0) }
         ],
         reports: [
           { id: 'r-301', skillId: 'pottery', reason: 'safety', detailKey: 'report.seed1', status: 'open', date: dateFromNow(-2), reporter: 'demo-user-2' },
@@ -6984,29 +6982,45 @@
       db.transactions.push({ id: makeId('t'), type: 'topup', amount: 50, date: isoToday() });
       saveDB(); renderApp(); toast(t('toast.topup'));
     }
+    function findHoldTxForSession(session) {
+      if (!session) return null;
+      const bySession = [...db.transactions].reverse().find(tx => tx.type === 'hold' && tx.sessionId === session.id);
+      if (bySession) return bySession;
+      return [...db.transactions].reverse().find(tx => tx.type === 'hold' && !tx.sessionId && tx.skillId === session.skillId && Math.abs(tx.amount) === Number(session.credits)) || null;
+    }
+    function settleSessionHold(session) {
+      const hold = findHoldTxForSession(session);
+      if (hold) {
+        hold.type = 'spend';
+        if (!hold.sessionId) hold.sessionId = session.id;
+      }
+      return hold;
+    }
     function cancelSession(id) {
       const session = db.sessions.find(item => item.id === id);
-      if (!session) return;
+      if (!session || (session.status !== 'pending' && session.status !== 'confirmed')) return;
       confirmAction(t('sessions.cancelTitle'), tf('sessions.cancelBody', { credits: formatN(session.credits) }), t('sessions.actionCancel'), () => {
+        if (session.status !== 'pending' && session.status !== 'confirmed') return;
         session.status = 'cancelled';
-        db.transactions.push({ id: makeId('t'), type: 'refund', amount: Number(session.credits), skillId: session.skillId, date: isoToday() });
+        db.transactions.push({ id: makeId('t'), type: 'refund', amount: Number(session.credits), skillId: session.skillId, sessionId: session.id, date: isoToday() });
         saveDB(); renderApp(); toast(t('toast.cancelled'));
       }, true);
     }
     function completeSession(id) {
       const session = db.sessions.find(item => item.id === id);
-      if (!session) return;
+      if (!session || session.status !== 'confirmed') return;
       confirmAction(t('sessions.completeTitle'), t('sessions.completeBody'), t('sessions.actionComplete'), () => {
+        if (session.status !== 'confirmed') return;
         session.status = 'completed';
-        const hold = [...db.transactions].reverse().find(tx => tx.type === 'hold' && tx.skillId === session.skillId && Math.abs(tx.amount) === Number(session.credits));
-        if (hold) hold.type = 'spend';
+        settleSessionHold(session);
         saveDB(); renderApp(); toast(t('toast.completed'));
       });
     }
     function confirmSession(id) {
       const session = db.sessions.find(item => item.id === id);
-      if (!session) return;
+      if (!session || session.status !== 'pending') return;
       confirmAction(t('sessions.confirmTitle'), t('sessions.confirmBody'), t('sessions.actionConfirm'), () => {
+        if (session.status !== 'pending') return;
         session.status = 'confirmed';
         saveDB(); renderApp(); toast(t('toast.confirmed'));
       });
@@ -7047,8 +7061,9 @@
       if (getBalance() < cost) { errors.textContent = t('sessions.formInsufficient'); return; }
       const submit = form.querySelector('button[type="submit"]');
       if (submit.disabled) return;
-      db.sessions.push({ id: makeId('s'), skillId: skill.id, status: 'pending', date, time, minutes, credits: cost, note: note.slice(0, 240), createdAt: isoToday() });
-      db.transactions.push({ id: makeId('t'), type: 'hold', amount: -cost, skillId: skill.id, date: isoToday() });
+      const newSessionId = makeId('s');
+      db.sessions.push({ id: newSessionId, skillId: skill.id, status: 'pending', date, time, minutes, credits: cost, note: note.slice(0, 240), createdAt: isoToday() });
+      db.transactions.push({ id: makeId('t'), type: 'hold', amount: -cost, skillId: skill.id, sessionId: newSessionId, date: isoToday() });
       saveDB(); closeModal(); sessionsFilter = 'all'; navigate('sessions'); toast(t('toast.sessionCreated'));
     }
     function submitReportForm(form) {
@@ -7081,7 +7096,7 @@
        ============================================================ */
     let roomMediaStream = null;
     let roomState = {
-      sessionId: 's1',
+      sessionId: null,
       phase: 1, // 1: Salma teaches, 2: Omar teaches
       secondsLeft: 1786, // ~29:46
       phaseDuration: 1800,
@@ -8219,13 +8234,23 @@
             event.preventDefault();
             confirmAction('إنهاء جلسة التبادل؟', 'هل ترغب في إنهاء المكالمة واعتماد تبادل الوقت المتكافئ بين الطرفين؟', 'إنهاء واعتماد الوقت', () => {
               clearInterval(roomState.intervalId);
+              roomState.intervalId = null;
               roomState.isRunning = false;
               if (roomMediaStream) {
                 roomMediaStream.getTracks().forEach(t => t.stop());
                 roomMediaStream = null;
               }
               if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-              toast('اكتملت الجلسة بنجاح وتم تسجيل تبادل الوقت المتكافئ!', 'success');
+              const activeSession = (roomState.sessionId && db.sessions.find(s => s.id === roomState.sessionId && s.status === 'confirmed')) || db.sessions.find(s => s.status === 'confirmed');
+              if (activeSession) {
+                activeSession.status = 'completed';
+                settleSessionHold(activeSession);
+                saveDB();
+                roomState.sessionId = null;
+                toast(t('toast.completed'), 'success');
+              } else {
+                toast('تم إنهاء المكالمة.', 'success');
+              }
               navigate('sessions');
             });
             return;
