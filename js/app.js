@@ -3,6 +3,8 @@
 // كائن تحكم نظيف ومختصر وخالٍ من الأخطاء يربط الواجهة بالمتجر والترجمة
 // ============================================================
 
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
 const app = {
   activeTab: 'dashboard',
   catFilter: 'all',
@@ -120,26 +122,26 @@ const app = {
     grid.innerHTML = list.map(s => `
       <div class="glass-card glass-card-hover rounded-3xl overflow-hidden flex flex-col justify-between border border-stone-200/80 bg-white">
         <div class="relative h-44 w-full bg-stone-100 overflow-hidden">
-          <img src="${s.image}" alt="${i18n.localize(s.title)}" class="w-full h-full object-cover">
+          <img src="${esc(s.image)}" alt="${esc(i18n.localize(s.title))}" class="w-full h-full object-cover">
           <div class="absolute inset-0 bg-gradient-to-t from-black/65 to-transparent"></div>
           <span class="absolute top-3 start-3 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 text-stone-800 shadow-sm backdrop-blur-md">
-            ${s.category}
+            ${esc(s.category)}
           </span>
           <div class="absolute bottom-3 inset-x-3 flex items-center justify-between text-white text-xs">
-            <span class="flex items-center gap-1 font-bold"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i> ${s.rating}</span>
+            <span class="flex items-center gap-1 font-bold"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-400 fill-amber-400"></i> ${esc(s.rating)}</span>
             <span class="flex items-center gap-1 bg-black/50 px-2.5 py-1 rounded-lg font-bold text-[#A7F3D0]">
-              <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${s.hours} ${i18n.t('timeHour')}
+              <i data-lucide="clock" class="w-3.5 h-3.5"></i> ${esc(s.hours)} ${esc(i18n.t('timeHour'))}
             </span>
           </div>
         </div>
         <div class="p-5 flex-1 flex flex-col justify-between">
           <div>
             <div class="flex items-center gap-2 mb-2">
-              <img src="${s.instructor.avatar}" class="w-6 h-6 rounded-full object-cover">
-              <span class="text-xs text-stone-600 font-medium">${i18n.localize(s.instructor.name)}</span>
+              <img src="${esc(s.instructor.avatar)}" class="w-6 h-6 rounded-full object-cover">
+              <span class="text-xs text-stone-600 font-medium">${esc(i18n.localize(s.instructor.name))}</span>
             </div>
-            <h3 class="font-bold text-stone-900 text-sm mb-1.5 leading-snug line-clamp-1">${i18n.localize(s.title)}</h3>
-            <p class="text-stone-500 text-xs line-clamp-2 leading-relaxed mb-4">${i18n.localize(s.description)}</p>
+            <h3 class="font-bold text-stone-900 text-sm mb-1.5 leading-snug line-clamp-1">${esc(i18n.localize(s.title))}</h3>
+            <p class="text-stone-500 text-xs line-clamp-2 leading-relaxed mb-4">${esc(i18n.localize(s.description))}</p>
           </div>
           
           <div class="space-y-2">
@@ -191,12 +193,12 @@ const app = {
           </div>
           <div class="flex-1 min-w-0 text-start">
             <div class="flex items-center justify-between mb-0.5">
-              <span class="font-bold text-xs text-stone-900 truncate">${i18n.localize(c.instructorName)}</span>
-              <span class="text-[10px] text-stone-400">${timeStr}</span>
+              <span class="font-bold text-xs text-stone-900 truncate">${esc(i18n.localize(c.instructorName))}</span>
+              <span class="text-[10px] text-stone-400">${esc(timeStr)}</span>
             </div>
-            <div class="text-[11px] text-stone-500 truncate">${lastMsg ? lastMsg.text : ''}</div>
+            <div class="text-[11px] text-stone-500 truncate">${lastMsg ? esc(lastMsg.text) : ''}</div>
           </div>
-          ${c.unread ? `<span class="w-4 h-4 bg-[#1B4D3E] text-white text-[9px] font-bold rounded-full flex items-center justify-center shrink-0">${c.unread}</span>` : ''}
+          ${c.unread ? `<span class="w-4 h-4 bg-[#1B4D3E] text-white text-[9px] font-bold rounded-full flex items-center justify-center shrink-0">${esc(c.unread)}</span>` : ''}
         </div>
       `;
     }).join('') || `<div class="p-6 text-center text-xs text-stone-400">لا توجد محادثات.</div>`;
@@ -217,9 +219,9 @@ const app = {
             <span class="absolute bottom-0 end-0 w-2.5 h-2.5 bg-emerald-500 rounded-full ring-2 ring-white"></span>
           </div>
           <div>
-            <h4 class="font-bold text-stone-900 text-xs">${i18n.localize(activeConv.instructorName)}</h4>
+            <h4 class="font-bold text-stone-900 text-xs">${esc(i18n.localize(activeConv.instructorName))}</h4>
             <span class="text-[10px] text-emerald-700 font-semibold flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> متصل الآن • ${i18n.localize(activeConv.skillTitle)}
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> متصل الآن • ${esc(i18n.localize(activeConv.skillTitle))}
             </span>
           </div>
         </div>
@@ -237,7 +239,7 @@ const app = {
         return `
           <div class="flex flex-col ${isUser ? 'items-end' : 'items-start'}">
             <div class="max-w-[80%] rounded-2xl p-3 text-xs leading-relaxed shadow-sm ${isUser ? 'bg-[#1B4D3E] text-white rounded-br-none' : 'bg-white border border-stone-200 text-stone-800 rounded-bl-none'}">
-              ${m.text}
+              ${esc(m.text)}
             </div>
             <span class="text-[10px] text-stone-400 mt-1 px-1">${timeStr}</span>
           </div>
@@ -292,15 +294,15 @@ const app = {
     const cardHTML = (s) => `
       <div class="glass-card p-5 rounded-3xl border border-stone-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white">
         <div class="flex items-center gap-3.5">
-          <img src="${s.instructor.avatar}" class="w-11 h-11 rounded-2xl object-cover border border-stone-200 shadow-sm">
+          <img src="${esc(s.instructor.avatar)}" class="w-11 h-11 rounded-2xl object-cover border border-stone-200 shadow-sm">
           <div>
             <div class="flex items-center gap-2">
-              <h4 class="font-bold text-stone-900 text-sm">${i18n.localize(s.skillTitle)}</h4>
+              <h4 class="font-bold text-stone-900 text-sm">${esc(i18n.localize(s.skillTitle))}</h4>
               <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${s.status === 'completed' ? 'bg-emerald-100 text-emerald-800' : (s.status === 'pending' ? 'bg-amber-100 text-amber-800' : 'bg-blue-100 text-blue-800')}">
-                ${s.status}
+                ${esc(s.status)}
               </span>
             </div>
-            <p class="text-xs text-stone-500 mt-0.5">المدرّب: <span class="font-semibold text-stone-700">${s.instructor.name}</span> • المدة: <span class="text-[#1B4D3E] font-bold">${s.hours} ${i18n.t('timeHour')}</span></p>
+            <p class="text-xs text-stone-500 mt-0.5">المدرّب: <span class="font-semibold text-stone-700">${esc(s.instructor.name)}</span> • المدة: <span class="text-[#1B4D3E] font-bold">${s.hours} ${i18n.t('timeHour')}</span></p>
           </div>
         </div>
         <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
@@ -339,7 +341,7 @@ const app = {
               <i data-lucide="${isDep ? 'arrow-down-left' : 'shield-alert'}" class="w-4 h-4"></i>
             </div>
             <div>
-              <div class="font-bold text-stone-800">${i18n.localize(tx.note)}</div>
+              <div class="font-bold text-stone-800">${esc(i18n.localize(tx.note))}</div>
               <div class="text-[10px] text-stone-400">${new Date(tx.timestamp).toLocaleString()}</div>
             </div>
           </div>
@@ -357,7 +359,7 @@ const app = {
     if (!s) return;
 
     const info = document.getElementById('booking-skill-info');
-    if (info) info.innerHTML = `<img src="${s.image}" class="w-12 h-12 rounded-xl object-cover"><div><h4 class="font-bold text-stone-900 text-xs">${i18n.localize(s.title)}</h4><span class="text-[11px] text-stone-500">${i18n.localize(s.instructor.name)}</span></div>`;
+    if (info) info.innerHTML = `<img src="${esc(s.image)}" class="w-12 h-12 rounded-xl object-cover"><div><h4 class="font-bold text-stone-900 text-xs">${esc(i18n.localize(s.title))}</h4><span class="text-[11px] text-stone-500">${esc(i18n.localize(s.instructor.name))}</span></div>`;
 
     const dInput = document.getElementById('booking-date-input');
     if (dInput) dInput.value = new Date(Date.now() + 86400000).toISOString().slice(0, 16);
@@ -496,7 +498,7 @@ const app = {
     }, 1000);
 
     const chatBox = document.getElementById('room-chat-messages');
-    if (chatBox) chatBox.innerHTML = `<div class="p-2 rounded-xl bg-stone-900 text-stone-300">مرحباً! الجلسة بدأت — ${i18n.localize(s.skillTitle)}</div>`;
+    if (chatBox) chatBox.innerHTML = `<div class="p-2 rounded-xl bg-stone-900 text-stone-300">مرحباً! الجلسة بدأت — ${esc(i18n.localize(s.skillTitle))}</div>`;
 
     this.toggleModal('virtual-room-modal', true);
   },
@@ -587,7 +589,7 @@ const app = {
     const inp = document.getElementById('room-chat-input');
     const box = document.getElementById('room-chat-messages');
     if (!inp || !box || !inp.value.trim()) return;
-    box.innerHTML += `<div class="p-2 rounded-xl bg-[#1B4D3E] text-white ms-auto text-end max-w-[85%]">${inp.value.trim()}</div>`;
+    box.innerHTML += `<div class="p-2 rounded-xl bg-[#1B4D3E] text-white ms-auto text-end max-w-[85%]">${esc(inp.value.trim())}</div>`;
     inp.value = '';
     box.scrollTop = box.scrollHeight;
     setTimeout(() => {

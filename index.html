@@ -4247,13 +4247,31 @@
       position: relative;
     }
 
+    .discord-chat-drawer-btn {
+      display: none;
+    }
+
     @media (max-width: 1200px) {
       .discord-app-layout {
         grid-template-columns: 220px minmax(0, 1fr);
       }
 
+      .discord-chat-drawer-btn {
+        display: inline-flex;
+      }
+
       .discord-chat-panel {
         display: none;
+      }
+
+      .discord-chat-panel.drawer-open {
+        display: flex;
+        position: fixed;
+        inset-block: 0;
+        inset-inline-end: 0;
+        width: min(340px, 92vw);
+        z-index: 60;
+        box-shadow: -12px 0 36px rgba(0, 0, 0, 0.5);
       }
     }
 
@@ -5664,6 +5682,30 @@
         'footer.about': 'عن النموذج', 'confirm.defaultTitle': 'هل تريد المتابعة؟', 'confirm.defaultBody': 'سيُحدّث هذا سجلك المحلي فقط.'
       },
       en: {
+        'nav.room': 'Live Room',
+        'sessions.joinRoom': 'Join Room',
+        'topbar.home': 'Home',
+        'room.title': 'Live Skill-Swap Room',
+        'room.subtitle': 'Video call with automatic turn-taking timer',
+        'room.phase1': 'Phase 1: Teaching turn',
+        'room.phase2': 'Phase 2: Teaching turn',
+        'room.roleTeacher': 'Teacher (explaining)',
+        'room.roleStudent': 'Learner (practicing)',
+        'room.swapNow': 'Switch phase (demo) ⏩',
+        'room.switchAlert': '🔔 Time to switch! Teaching role moves to your partner',
+        'room.micOn': 'Mute mic',
+        'room.micOff': 'Unmute mic',
+        'room.camOn': 'Turn off camera',
+        'room.camOff': 'Turn on camera',
+        'room.share': 'Share screen',
+        'room.notes': 'Session notes & board',
+        'room.notesPlaceholder': 'Write key points and reference links here…',
+        'room.endCall': 'End session & settle time',
+        'room.activeSession': 'Active time-swap session',
+        'room.you': 'You (Salma Al-Zahrani)',
+        'room.peer': 'Exchange partner',
+        'room.timerPlay': 'Start timer',
+        'room.timerPause': 'Pause timer',
         'brand': 'Mahara', 'brand.full': 'Mahara', 'tagline': 'Skill sharing', 'demo': 'Interface prototype',
         'localOnly': 'On this device only', 'credits': 'credits', 'credit': 'credit', 'minutes': 'min', 'level': 'Level',
         'category': 'Category', 'owner': 'Mentor', 'status': 'Status', 'date': 'Date', 'time': 'Time',
@@ -5818,6 +5860,30 @@
         'footer.about': 'About the prototype', 'confirm.defaultTitle': 'Continue?', 'confirm.defaultBody': 'This updates your local record only.'
       },
       fr: {
+        'nav.room': 'Salle en direct',
+        'sessions.joinRoom': 'Rejoindre la salle',
+        'topbar.home': 'Accueil',
+        'room.title': 'Salle d’échange en direct',
+        'room.subtitle': 'Appel vidéo avec minuteur d’alternance automatique',
+        'room.phase1': 'Phase 1 : Tour d’enseignement',
+        'room.phase2': 'Phase 2 : Tour d’enseignement',
+        'room.roleTeacher': 'Formateur (explique)',
+        'room.roleStudent': 'Apprenant (pratique)',
+        'room.swapNow': 'Changer de phase (démo) ⏩',
+        'room.switchAlert': '🔔 C’est le moment d’inverser ! Le rôle passe au partenaire',
+        'room.micOn': 'Couper le micro',
+        'room.micOff': 'Activer le micro',
+        'room.camOn': 'Couper la caméra',
+        'room.camOff': 'Activer la caméra',
+        'room.share': 'Partager l’écran',
+        'room.notes': 'Notes et tableau partagé',
+        'room.notesPlaceholder': 'Notez ici les points clés et liens utiles…',
+        'room.endCall': 'Terminer et régler le temps',
+        'room.activeSession': 'Session d’échange active',
+        'room.you': 'Vous (Salma Al-Zahrani)',
+        'room.peer': 'Partenaire d’échange',
+        'room.timerPlay': 'Démarrer le minuteur',
+        'room.timerPause': 'Mettre en pause',
         'brand': 'Mahara', 'brand.full': 'Mahara', 'tagline': 'Échange de savoir-faire', 'demo': 'Prototype d’interface',
         'localOnly': 'Sur cet appareil uniquement', 'credits': 'crédits', 'credit': 'crédit', 'minutes': 'min', 'level': 'Niveau',
         'category': 'Catégorie', 'owner': 'Mentor', 'status': 'Statut', 'date': 'Date', 'time': 'Heure',
@@ -6266,6 +6332,9 @@
     const localeMap = { ar: 'ar-MA', en: 'en-GB', fr: 'fr-FR', zgh: 'en-GB' };
 
     function loadDB() {
+      const VALID_SESSION_STATUS = new Set(['pending', 'confirmed', 'completed', 'cancelled']);
+      const VALID_TX_TYPES = new Set(['grant', 'topup', 'reward', 'refund', 'spend', 'hold']);
+      const VALID_REPORT_STATUS = new Set(['open', 'resolved', 'dismissed']);
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -6274,6 +6343,21 @@
             Array.isArray(parsed.sessions) && Array.isArray(parsed.transactions) && Array.isArray(parsed.reports);
           if (valid) {
             if (!LANGS.some(lang => lang.code === parsed.lang)) parsed.lang = 'ar';
+            parsed.sessions = parsed.sessions
+              .filter(s => s && typeof s === 'object' && typeof s.id === 'string' && typeof s.skillId === 'string' && VALID_SESSION_STATUS.has(s.status))
+              .map(s => ({ ...s, note: typeof s.note === 'string' ? s.note.slice(0, 240) : '', credits: Number.isFinite(Number(s.credits)) ? Number(s.credits) : 0, minutes: Number.isFinite(Number(s.minutes)) ? Number(s.minutes) : 30 }));
+            parsed.transactions = parsed.transactions
+              .filter(tx => tx && typeof tx === 'object' && typeof tx.id === 'string' && VALID_TX_TYPES.has(tx.type) && Number.isFinite(Number(tx.amount)))
+              .map(tx => ({ ...tx, amount: Number(tx.amount), date: typeof tx.date === 'string' ? tx.date : isoToday(), sessionId: typeof tx.sessionId === 'string' ? tx.sessionId : undefined }));
+            parsed.reports = parsed.reports
+              .filter(r => r && typeof r === 'object' && typeof r.id === 'string' && typeof r.skillId === 'string' && VALID_REPORT_STATUS.has(r.status))
+              .map(r => ({ ...r, details: typeof r.details === 'string' ? r.details.slice(0, 500) : '', date: typeof r.date === 'string' ? r.date : isoToday() }));
+            if (!parsed.profile || typeof parsed.profile !== 'object') {
+              parsed.profile = { name: 'سلمى الزهراني', initial: 'س' };
+            } else {
+              parsed.profile.name = typeof parsed.profile.name === 'string' ? parsed.profile.name.slice(0, 80) : 'سلمى الزهراني';
+              parsed.profile.initial = typeof parsed.profile.initial === 'string' ? parsed.profile.initial.slice(0, 2) : 'س';
+            }
             return parsed;
           }
         }
@@ -7080,10 +7164,27 @@
       db.reports.push({ id: makeId('r'), skillId: skill.id, reason, details: details.slice(0, 500), status: 'open', date: isoToday(), reporter: 'local-demo' });
       saveDB(); closeModal(); adminFilter = 'open'; navigate('admin'); toast(t('toast.reported'));
     }
+    function cleanupRoomMedia() {
+      if (typeof roomState !== 'undefined' && roomState.intervalId) {
+        clearInterval(roomState.intervalId);
+        roomState.intervalId = null;
+      }
+      if (typeof roomState !== 'undefined') {
+        roomState.isRunning = false;
+        roomState.peerSpeaking = false;
+        roomState.chatOpen = false;
+      }
+      if (typeof roomMediaStream !== 'undefined' && roomMediaStream) {
+        roomMediaStream.getTracks().forEach(t => t.stop());
+        roomMediaStream = null;
+      }
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
     function navigate(target) {
       closeSidebar();
       closeLangMenu();
       if (!VALID_ROUTES.includes(target)) target = 'home';
+      if (route === 'room' && target !== 'room') cleanupRoomMedia();
       if (route === target) {
         renderApp();
       } else {
@@ -7100,7 +7201,8 @@
       phase: 1, // 1: Salma teaches, 2: Omar teaches
       secondsLeft: 1786, // ~29:46
       phaseDuration: 1800,
-      isRunning: true,
+      isRunning: false,
+      chatOpen: false,
       intervalId: null,
       mic: true,
       cam: true,
@@ -7166,7 +7268,7 @@
     }
 
     function playPartnerVoice(text) {
-      if (!text) return;
+      if (!text || roomState.deafen) return;
       roomState.peerSpeaking = true;
       updateSpeakingVisuals(true);
 
@@ -7389,8 +7491,8 @@
             <div class="discord-user-bar-left">
               <div class="discord-user-bar-avatar">س</div>
               <div>
-                <span class="discord-user-bar-name">سلمى الزهراني</span>
-                <span class="discord-user-bar-tag">حساب موثق · 105 ساعة</span>
+                <span class="discord-user-bar-name">${esc(db.profile.name)}</span>
+                <span class="discord-user-bar-tag">${esc(t('demoAccount'))} · ${esc(formatN(getBalance()))} ${esc(t('credits'))}</span>
               </div>
             </div>
             <div class="discord-user-bar-actions">
@@ -7445,6 +7547,9 @@
             </div>
 
             <div class="discord-stage-tools">
+              <button type="button" class="discord-tool-btn discord-chat-drawer-btn" data-action="room-toggle-chat" title="المحادثة والملاحظات">
+                ${icon('message', 13)} المحادثة والملاحظات
+              </button>
               <!-- Live Partner Voice Button -->
               <button type="button" class="discord-tool-btn" data-action="room-play-voice" style="background:rgba(35,165,90,0.15);border-color:rgba(35,165,90,0.3);color:#23a55a" title="انقر لتشغيل صوت الشريك والتحدث معه الآن">
                 ${icon('sound', 13)} استمع لشرح الشريك (صوت)
@@ -7685,13 +7790,16 @@
         </main>
 
         <!-- 3. Left Column: Persistent Written Chat & Notes (Blue Box & Arrow) -->
-        <aside class="discord-chat-panel">
+        <aside class="discord-chat-panel ${roomState.chatOpen ? 'drawer-open' : ''}">
           <div class="discord-chat-tabs">
             <button type="button" class="discord-chat-tab-btn ${roomState.activeChatTab === 'chat' ? 'active' : ''}" data-action="room-chat-tab" data-tab="chat">
               ${icon('message', 14)} المحادثة المباشرة
             </button>
             <button type="button" class="discord-chat-tab-btn ${roomState.activeChatTab === 'notes' ? 'active' : ''}" data-action="room-chat-tab" data-tab="notes">
               ${icon('notes', 14)} الملاحظات والسبورة
+            </button>
+            <button type="button" class="discord-icon-btn discord-chat-drawer-btn" data-action="room-toggle-chat" title="إغلاق">
+              ${icon('close', 13)}
             </button>
           </div>
 
@@ -7712,7 +7820,7 @@
             </div>
 
             <div class="discord-chat-input-wrap">
-              <input type="text" id="discordChatInput" class="discord-chat-input" placeholder="اكتب رسالة للشريك عمر..." autocomplete="off">
+              <input type="text" id="discordChatInput" class="discord-chat-input" placeholder="اكتب رسالة للشريك ${esc(peerName)}..." autocomplete="off">
               <button type="button" class="discord-chat-send" data-action="room-send-chat-btn" title="إرسال">
                 ${icon('send', 14)} إرسال
               </button>
@@ -8207,7 +8315,10 @@
           case 'room-toggle-mic': {
             event.preventDefault();
             roomState.mic = !roomState.mic;
-            toast(roomState.mic ? t('room.micOff') : t('room.micOn'));
+            if (roomMediaStream) {
+              roomMediaStream.getAudioTracks().forEach(track => { track.enabled = roomState.mic; });
+            }
+            toast(roomState.mic ? 'تم تشغيل المايك' : 'تم كتم المايك');
             renderApp();
             return;
           }
@@ -8289,12 +8400,14 @@
           }
           case 'room-toggle-chat': {
             event.preventDefault();
+            roomState.chatOpen = !roomState.chatOpen;
             roomState.activeChatTab = 'chat';
             renderApp();
             return;
           }
           case 'room-toggle-notes': {
             event.preventDefault();
+            roomState.chatOpen = true;
             roomState.activeChatTab = 'notes';
             renderApp();
             return;
@@ -8302,6 +8415,7 @@
           case 'room-toggle-deafen': {
             event.preventDefault();
             roomState.deafen = !roomState.deafen;
+            if (roomState.deafen && 'speechSynthesis' in window) window.speechSynthesis.cancel();
             toast(roomState.deafen ? 'تم كتم الصوت العام' : 'تم تشغيل الصوت العام');
             renderApp();
             return;
@@ -8420,7 +8534,9 @@
       closeSidebar();
     });
     window.addEventListener('hashchange', () => {
-      route = routeFromHash();
+      const nextRoute = routeFromHash();
+      if (route === 'room' && nextRoute !== 'room') cleanupRoomMedia();
+      route = nextRoute;
       closeSidebar();
       closeLangMenu();
       closeModal();
