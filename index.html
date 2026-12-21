@@ -7173,6 +7173,8 @@
         roomState.isRunning = false;
         roomState.peerSpeaking = false;
         roomState.chatOpen = false;
+        roomState.mic = false;
+        roomState.cam = false;
       }
       if (typeof roomMediaStream !== 'undefined' && roomMediaStream) {
         roomMediaStream.getTracks().forEach(t => t.stop());
@@ -7204,8 +7206,8 @@
       isRunning: false,
       chatOpen: false,
       intervalId: null,
-      mic: true,
-      cam: true,
+      mic: false,
+      cam: false,
       screen: true,
       peerSpeaking: false,
       viewMode: 'focus', // 'focus' | 'grid'
@@ -7226,18 +7228,32 @@
       ]
     };
 
-    async function initRoomCamera() {
-      if (!roomState.cam) return;
-      if (roomMediaStream) {
+    async function requestRoomMedia(kind) {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return false;
+      const existingTracks = roomMediaStream
+        ? (kind === 'video' ? roomMediaStream.getVideoTracks() : roomMediaStream.getAudioTracks())
+        : [];
+      if (existingTracks.length) {
+        existingTracks.forEach(track => { track.enabled = kind === 'video' ? roomState.cam : roomState.mic; });
         attachCameraToVideo();
-        return;
+        return true;
       }
       try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
-        roomMediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        const media = await navigator.mediaDevices.getUserMedia(kind === 'video' ? { video: true } : { audio: true });
+        if (!roomMediaStream) {
+          roomMediaStream = media;
+        } else {
+          media.getTracks().forEach(track => roomMediaStream.addTrack(track));
+        }
+        roomMediaStream.getTracks().forEach(track => {
+          if (track.kind === 'video') track.enabled = roomState.cam;
+          if (track.kind === 'audio') track.enabled = roomState.mic;
+        });
         attachCameraToVideo();
+        return true;
       } catch (err) {
         console.warn('Real camera access:', err);
+        return false;
       }
     }
 
@@ -7255,16 +7271,29 @@
       }
     }
 
-    function toggleRoomCamera() {
+    async function toggleRoomCamera() {
       roomState.cam = !roomState.cam;
-      if (roomMediaStream) {
-        roomMediaStream.getVideoTracks().forEach(t => t.enabled = roomState.cam);
-      } else if (roomState.cam) {
-        initRoomCamera();
+      if (roomState.cam) {
+        const ok = await requestRoomMedia('video');
+        if (!ok) roomState.cam = false;
+      } else if (roomMediaStream) {
+        roomMediaStream.getVideoTracks().forEach(t => { t.enabled = false; });
       }
       attachCameraToVideo();
       renderApp();
       toast(roomState.cam ? 'تم تفعيل الكاميرا' : 'تم تعطيل الكاميرا');
+    }
+
+    async function toggleRoomMic() {
+      roomState.mic = !roomState.mic;
+      if (roomState.mic) {
+        const ok = await requestRoomMedia('audio');
+        if (!ok) roomState.mic = false;
+      } else if (roomMediaStream) {
+        roomMediaStream.getAudioTracks().forEach(t => { t.enabled = false; });
+      }
+      renderApp();
+      toast(roomState.mic ? 'تم تشغيل المايك' : 'تم كتم المايك');
     }
 
     function playPartnerVoice(text) {
@@ -7851,8 +7880,8 @@
       const heading = root.querySelector('h1');
       if (heading) heading.setAttribute('tabindex', '-1');
 
-      if (route === 'room') {
-        initRoomCamera();
+      if (route === 'room' && roomMediaStream) {
+        attachCameraToVideo();
       }
     }
   </script>
@@ -8240,12 +8269,7 @@
           }
           case 'room-toggle-mic': {
             event.preventDefault();
-            roomState.mic = !roomState.mic;
-            if (roomMediaStream) {
-              roomMediaStream.getAudioTracks().forEach(track => { track.enabled = roomState.mic; });
-            }
-            toast(roomState.mic ? 'تم تشغيل المايك' : 'تم كتم المايك');
-            renderApp();
+            toggleRoomMic();
             return;
           }
           case 'room-toggle-cam': {
