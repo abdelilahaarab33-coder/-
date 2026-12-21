@@ -3258,6 +3258,37 @@
       flex: 0 0 auto;
     }
 
+    .payment-options {
+      display: grid;
+      gap: 7px;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border: 1px solid #e4e8db;
+      border-radius: 9px;
+      background: #f7f9f1;
+      color: var(--ink-soft);
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .payment-option:has(input:checked) {
+      border-color: var(--green);
+      background: #eef6ee;
+    }
+
+    .payment-option input {
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: var(--green);
+      flex: 0 0 auto;
+    }
+
     .modal-callout {
       margin: 11px 0;
       padding: 8px 10px;
@@ -5605,7 +5636,7 @@
         'sessions.validationRequired': 'يرجى اختيار مهارة وتاريخ ووقت.', 'sessions.validationDate': 'اختر تاريخ اليوم أو تاريخًا لاحقًا.',
         'sessions.validationUnavailable': 'هذه المهارة غير متاحة للطلب حاليًا.',
         'page.wallet.kicker': 'المحفظة التجريبية', 'page.wallet.title': 'الرصيد التجريبي',
-        'page.wallet.subtitle': 'رصيد وهمي لتجربة طلب الجلسات والاسترجاع. لا يمثل مالًا حقيقيًا ولا يدعم أي دفع.',
+        'page.wallet.subtitle': 'رصيد وهمي لتجربة طلب الجلسات والاسترجاع. لا يمثل مالًا حقيقيًا؛ الدفع هنا محاكاة تجريبية فقط.',
         'wallet.heading': 'رصيدك المتاح', 'wallet.demoPill': 'رصيد وهمي · بلا قيمة نقدية', 'wallet.sub': 'مُحتسب من {n} حركة محفوظة على هذا الجهاز.',
         'wallet.topup': 'إضافة 50 رصيدًا', 'wallet.explore': 'استكشاف المهارات', 'wallet.heldLabel': 'محجوز للجلسات النشطة',
         'wallet.activeSessions': 'جلسات نشطة', 'wallet.metricsAdded': 'أُضيف لك', 'wallet.metricsSpent': 'مستهلك ومحجوز',
@@ -5617,6 +5648,10 @@
         'wallet.rulesSub': 'معلومات سريعة قبل إضافة الرصيد أو طلب جلسة.', 'wallet.rule1': 'الرصيد وهمي للعرض فقط، ولا يمكن تحويله إلى مال.',
         'wallet.rule2': 'عند طلب جلسة يُحجز مبلغها فورًا من الرصيد المتاح.', 'wallet.rule3': 'عند الإلغاء يعود المبلغ المحجوز تلقائيًا.',
         'wallet.rule4': 'يمكنك إعادة ضبط كل البيانات التجريبية في أي وقت.', 'wallet.topupToast': 'أُضيف 50 رصيدًا تجريبيًا إلى محفظتك.',
+        'wallet.topupTitle': 'تزويد الرصيد — الدفع التجريبي', 'wallet.topupSubtitle': 'اختر طريقة الدفع وأكمل العملية لإضافة 50 رصيدًا تجريبيًا إلى محفظتك.',
+        'wallet.topupPlan': 'باقة 50 رصيدًا تجريبيًا', 'wallet.topupTotal': 'الإجمالي التجريبي', 'wallet.topupPrice': '5.00 درهم (تجريبي)',
+        'wallet.topupMethod': 'طريقة الدفع', 'wallet.topupMethodCard': 'بطاقة بنكية (تجريبية)', 'wallet.topupMethodWallet': 'محفظة إلكترونية (تجريبية)', 'wallet.topupMethodTransfer': 'تحويل بنكي (تجريبي)',
+        'wallet.topupNotice': 'هذه محاكاة دفع تجريبية فقط. لا تُدخل بيانات بطاقة حقيقية ولن يتم خصم أي مبلغ.', 'wallet.topupConfirm': 'تأكيد الدفع وإضافة 50 رصيدًا',
         'wallet.resetTitle': 'إعادة تعيين البيانات التجريبية؟', 'wallet.resetBody': 'ستعود المهارات والجلسات والرصيد والبلاغات واللغة إلى الحالة الافتراضية. لا يمكن التراجع.',
         'wallet.reset': 'إعادة تعيين النموذج',
         'page.safety.kicker': 'الثقة والاحترام', 'page.safety.title': 'قواعد السلامة',
@@ -5783,7 +5818,7 @@
         'sessions.validationRequired': 'Please choose a skill, date and time.', 'sessions.validationDate': 'Choose today or a later date.',
         'sessions.validationUnavailable': 'This skill is not currently available for requests.',
         'page.wallet.kicker': 'Demo wallet', 'page.wallet.title': 'Demo balance',
-        'page.wallet.subtitle': 'Fictional credits for trying session requests and refunds. They are not money and support no payment.',
+        'page.wallet.subtitle': 'Fictional credits for trying session requests and refunds. They are not money; payment here is a demo simulation only.',
         'wallet.heading': 'Your available balance', 'wallet.demoPill': 'Demo credits · no cash value', 'wallet.sub': 'Calculated from {n} transactions stored on this device.',
         'wallet.topup': 'Add 50 credits', 'wallet.explore': 'Explore skills', 'wallet.heldLabel': 'Held for active sessions',
         'wallet.activeSessions': 'active sessions', 'wallet.metricsAdded': 'Added', 'wallet.metricsSpent': 'Used and held',
@@ -5795,6 +5830,10 @@
         'wallet.rulesSub': 'Quick facts before you add credits or request a session.', 'wallet.rule1': 'Credits are fictional, for demonstration only and cannot become money.',
         'wallet.rule2': 'Requesting a session immediately holds its cost from your available balance.', 'wallet.rule3': 'Cancelling a session automatically returns held credits.',
         'wallet.rule4': 'You can reset all demo data at any time.', 'wallet.topupToast': '50 demo credits were added to your wallet.',
+        'wallet.topupTitle': 'Top up balance — Demo payment', 'wallet.topupSubtitle': 'Choose a payment method and complete the demo checkout to add 50 demo credits to your wallet.',
+        'wallet.topupPlan': '50 demo credits package', 'wallet.topupTotal': 'Demo total', 'wallet.topupPrice': '5.00 MAD (demo)',
+        'wallet.topupMethod': 'Payment method', 'wallet.topupMethodCard': 'Bank card (demo)', 'wallet.topupMethodWallet': 'E-wallet (demo)', 'wallet.topupMethodTransfer': 'Bank transfer (demo)',
+        'wallet.topupNotice': 'This is a demo payment simulation only. Do not enter real card details and no amount will be charged.', 'wallet.topupConfirm': 'Confirm payment and add 50 credits',
         'wallet.resetTitle': 'Reset all demo data?', 'wallet.resetBody': 'Skills, sessions, balance, reports and language return to their defaults. This cannot be undone.',
         'wallet.reset': 'Reset the prototype',
         'page.safety.kicker': 'Trust and respect', 'page.safety.title': 'Safety rules',
@@ -5961,7 +6000,7 @@
         'sessions.validationRequired': 'Choisissez une compétence, une date et une heure.', 'sessions.validationDate': 'Choisissez aujourd’hui ou une date ultérieure.',
         'sessions.validationUnavailable': 'Cette compétence n’est pas disponible actuellement.',
         'page.wallet.kicker': 'Portefeuille démo', 'page.wallet.title': 'Solde démo',
-        'page.wallet.subtitle': 'Des crédits fictifs pour tester demandes et remboursements. Ce n’est pas de l’argent et aucun paiement n’est pris en charge.',
+        'page.wallet.subtitle': 'Des crédits fictifs pour tester demandes et remboursements. Ce n’est pas de l’argent ; le paiement ici est une simulation démo uniquement.',
         'wallet.heading': 'Votre solde disponible', 'wallet.demoPill': 'Crédits démo · sans valeur', 'wallet.sub': 'Calculé à partir de {n} mouvements conservés sur cet appareil.',
         'wallet.topup': 'Ajouter 50 crédits', 'wallet.explore': 'Explorer les compétences', 'wallet.heldLabel': 'Réservé pour les séances actives',
         'wallet.activeSessions': 'séances actives', 'wallet.metricsAdded': 'Ajouté', 'wallet.metricsSpent': 'Utilisé et réservé',
@@ -5973,6 +6012,10 @@
         'wallet.rulesSub': 'À savoir avant d’ajouter des crédits ou de demander une séance.', 'wallet.rule1': 'Les crédits sont fictifs et ne peuvent pas devenir de l’argent.',
         'wallet.rule2': 'Une demande réserve immédiatement son coût sur le solde disponible.', 'wallet.rule3': 'Une annulation restitue automatiquement les crédits réservés.',
         'wallet.rule4': 'Vous pouvez réinitialiser toutes les données démo à tout moment.', 'wallet.topupToast': '50 crédits démo ajoutés au portefeuille.',
+        'wallet.topupTitle': 'Recharger le solde — Paiement démo', 'wallet.topupSubtitle': 'Choisissez un moyen de paiement et terminez le paiement démo pour ajouter 50 crédits démo à votre portefeuille.',
+        'wallet.topupPlan': 'Pack de 50 crédits démo', 'wallet.topupTotal': 'Total démo', 'wallet.topupPrice': '5,00 MAD (démo)',
+        'wallet.topupMethod': 'Moyen de paiement', 'wallet.topupMethodCard': 'Carte bancaire (démo)', 'wallet.topupMethodWallet': 'Portefeuille électronique (démo)', 'wallet.topupMethodTransfer': 'Virement bancaire (démo)',
+        'wallet.topupNotice': 'Ceci est une simulation de paiement démo uniquement. N’entrez pas de vraies données de carte et aucun montant ne sera débité.', 'wallet.topupConfirm': 'Confirmer le paiement et ajouter 50 crédits',
         'wallet.resetTitle': 'Réinitialiser les données démo ?', 'wallet.resetBody': 'Compétences, séances, solde, signalements et langue reviennent aux valeurs par défaut. Action irréversible.',
         'wallet.reset': 'Réinitialiser le prototype',
         'page.safety.kicker': 'Confiance et respect', 'page.safety.title': 'Règles de sécurité',
@@ -6141,7 +6184,7 @@
         'sessions.validationRequired': 'ⵙⵙⵏⵜⵎ ⵜⴰⵣⵎⵎⴰⵔⵜ, ⴰⵙⴰⴽⵓⴷ ⴷ ⵜⴰⵎⴰⵡⵜ.', 'sessions.validationDate': 'ⵙⵙⵏⵜⵎ ⴰⵙⵙ ⵏⵖ ⵓⵙⴰⴽⵓⴷ ⵢⴰⴹⵏⵉⵏ.',
         'sessions.validationUnavailable': 'ⵜⴰⵣⵎⵎⴰⵔⵜ ⴰⴷ ⵓⵔ ⵜⵍⵍⴰ ⴷⴰⵖ.',
         'page.wallet.kicker': 'ⵜⴰⵎⵙⵙⵓⵔⵜ ⵏ ⵓⵎⵙⴽⵜⵉ', 'page.wallet.title': 'ⴰⵙⵉⴷⵏ ⵏ ⵓⵎⵙⴽⵜⵉ',
-        'page.wallet.subtitle': 'ⴽⵔⵉⴷⵉⵜⵉⵏ ⵏ ⵜⴰⵎⵓⵢⵜ ⵖⵉⵔ. ⵓⵔ ⴳⴰⵏ ⴰⵣⵣⴰⵍ ⴷ ⵓⵔ ⵜⵍⵍⴰ ⵜⵉⵔⵉⵎⵜ.',
+        'page.wallet.subtitle': 'ⴽⵔⵉⴷⵉⵜⵉⵏ ⵏ ⵜⴰⵎⵓⵢⵜ ⵖⵉⵔ. ⵓⵔ ⴳⴰⵏ ⴰⵣⵣⴰⵍ : ⵜⵉⵔⵉⵎⵜ ⴷⴰ ⵜⴰⵎⵙⴽⵜⵉⵜ ⵖⵉⵔ.',
         'wallet.heading': 'ⴰⵙⵉⴷⵏ ⵏⵏⴽ ⵉⵍⵍⴰⵏ', 'wallet.demoPill': 'ⴽⵔⵉⴷⵉⵜⵉⵏ ⵏ ⵓⵎⵙⴽⵜⵉ · ⴱⵍⴰ ⴰⵣⵣⴰⵍ', 'wallet.sub': 'ⵢⵜⵜⵓⵙⵙⵏⵜⵎ ⵙⴳ {n} ⵜⵎⵀⴰⵍⵉⵏ.',
         'wallet.topup': 'ⵣⵓⵢⴷ 50 ⴽⵔⵉⴷⵉⵜⵉⵏ', 'wallet.explore': 'ⵙⵏⵓⴱⴳ ⵜⵉⵣⵎⵎⴰⵔ', 'wallet.heldLabel': 'ⵉⵜⵜⵓⵙⴳⵎ ⵉ ⵜⵎⵍⵉⵍⵉⵢⵉⵏ',
         'wallet.activeSessions': 'ⵜⵉⵎⵍⵉⵍⵉⵢⵉⵏ ⵜⵉⵎⵙⴽⴰⵔⵉⵏ', 'wallet.metricsAdded': 'ⵢⵜⵜⵓⵣⵢⴷ', 'wallet.metricsSpent': 'ⵢⵜⵜⵓⵙⵎⵔⵙ',
@@ -6153,6 +6196,10 @@
         'wallet.rulesSub': 'ⵜⵉⵙⵙⵉⵏⴰ ⴹⴰⵕⵜ ⵏ ⵓⵣⵢⴷ ⵏⵖ ⵜⵙⵓⵜⵔⵜ.', 'wallet.rule1': 'ⴽⵔⵉⴷⵉⵜⵉⵏ ⵜⵉⵎⵙⴽⵜⵉⵏ, ⵓⵔ ⴳⴰⵏ ⴰⵣⵣⴰⵍ.',
         'wallet.rule2': 'ⵜⵉⵎⵍⵉⵍⵉⵜ ⵜⵙⴳⵎ ⴰⵜⵉⴳ ⵏⵏⵙ ⴷⴰⵖ.', 'wallet.rule3': 'ⵜⵉⵎⵍⵉⵍⵉⵜ ⵜⵜⵓⵙⵔ ⵜⵓⵖⵓⵍ ⴽⵔⵉⴷⵉⵜⵉⵏ.',
         'wallet.rule4': 'ⵜⵣⵎⵎⵔⵜ ⴰⴷ ⵜⵙⵙⵓⵔⵉⵜ ⵉⵙⴼⴽⴰ ⴰⴽⴽⵯ.', 'wallet.topupToast': 'ⵢⵜⵜⵓⵣⵢⴷ 50 ⴽⵔⵉⴷⵉⵜⵉⵏ.',
+        'wallet.topupTitle': 'ⵣⵓⵢⴷ ⴰⵙⵉⴷⵏ — ⵜⵉⵔⵉⵎⵜ ⵜⴰⵎⵙⴽⵜⵉⵜ', 'wallet.topupSubtitle': 'ⵙⵜⵉ ⵜⴰⵔⴰⵢⵜ ⵏ ⵜⵉⵔⵉⵎⵜ ⴷ ⴽⵎⵎⵍ ⵜⴰⵎⵙⴽⵜⵉⵜ ⵃⵎⴰ ⴰⴷ ⵜⵔⵏⵓ 50 ⴽⵔⵉⴷⵉⵜⵉⵏ.',
+        'wallet.topupPlan': '50 ⴽⵔⵉⴷⵉⵜⵉⵏ ⵜⵉⵎⵙⴽⵜⵉⵏ', 'wallet.topupTotal': 'ⴰⵙⵓⵎⵔ ⴰⵎⵙⴽⵜⵉ', 'wallet.topupPrice': '5.00 ⴷⵔⵀⵎ (ⴰⵎⵙⴽⵜⵉ)',
+        'wallet.topupMethod': 'ⵜⴰⵔⴰⵢⵜ ⵏ ⵜⵉⵔⵉⵎⵜ', 'wallet.topupMethodCard': 'ⵜⴰⴽⴰⵔⴹⴰ ⵜⴰⴱⴰⵏⵇⵜ (ⵜⴰⵎⵙⴽⵜⵉⵜ)', 'wallet.topupMethodWallet': 'ⴰⵙⵉⴷⵏ ⴰⵍⵉⴽⵜⵔⵓⵏⵉ (ⴰⵎⵙⴽⵜⵉ)', 'wallet.topupMethodTransfer': 'ⴰⵙⵎⵓⵜⵜⴳ ⴰⴱⴰⵏⵇⵉ (ⴰⵎⵙⴽⵜⵉ)',
+        'wallet.topupNotice': 'ⵜⴰⵎⵙⴽⵜⵉⵜ ⵏ ⵜⵉⵔⵉⵎⵜ ⵖⵉⵔ. ⴰⴷ ⵓⵔ ⵜⴰⵙⵎⵔⵙⵜ ⵉⵙⴼⴽⴰ ⵏ ⵜⴽⴰⵔⴹⴰ ⵜⴰⵡⵉⵍⵙⵜ ⴷ ⵓⵔ ⵢⵜⵜⵓⴽⵙ ⵓⵎⵢⴰⵏ.', 'wallet.topupConfirm': 'ⵙⵏⵜⵎ ⵜⵉⵔⵉⵎⵜ ⴷ ⵔⵏⵓ 50 ⴽⵔⵉⴷⵉⵜⵉⵏ',
         'wallet.resetTitle': 'ⵙⵙⵓⵔⵉ ⵉⵙⴼⴽⴰ?', 'wallet.resetBody': 'ⵜⵉⵣⵎⵎⴰⵔ, ⵜⵎⵍⵉⵍⵉⵢⵉⵏ, ⴰⵙⵉⴷⵏ, ⵉⵏⵖⵎⵉⵙⵏ ⴷ ⵜⵓⵜⵍⴰⵢⵜ ⴰⴷ ⵓⵖⵓⵍⵏ. ⵓⵔ ⵉⵍⵍⴰ ⵓⵙⵓⵖⵍ.',
         'wallet.reset': 'ⵙⵙⵓⵔⵉ ⴰⵎⵙⴽⵜⵉ',
         'page.safety.kicker': 'ⵜⴰⵎⴰⵏⵜ ⴷ ⵓⵙⵙⵓⴷⵙ', 'page.safety.title': 'ⵜⵉⵡⵉⵍⴰ ⵏ ⵜⵏⴼⵔⵓⵜ',
@@ -7065,6 +7112,30 @@
     function topUp() {
       db.transactions.push({ id: makeId('t'), type: 'topup', amount: 50, date: isoToday() });
       saveDB(); renderApp(); toast(t('toast.topup'));
+    }
+    function topUpModal() {
+      pendingConfirm = topUp;
+      const methods = [
+        { value: 'card', label: t('wallet.topupMethodCard') },
+        { value: 'wallet', label: t('wallet.topupMethodWallet') },
+        { value: 'transfer', label: t('wallet.topupMethodTransfer') }
+      ];
+      const body = `<div class="cost-preview">
+          <div><span style="display:block">${esc(t('wallet.topupPlan'))}</span><strong style="display:block;margin-top:2px">50 ${esc(t('credits'))}</strong></div>
+          <div style="text-align:end"><span style="display:block">${esc(t('wallet.topupTotal'))}</span><strong style="display:block;margin-top:2px">${esc(t('wallet.topupPrice'))}</strong></div>
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label>${esc(t('wallet.topupMethod'))}</label>
+          <div class="payment-options">
+            ${methods.map((method, index) => `<label class="payment-option"><input type="radio" name="topupMethod" value="${method.value}" ${index === 0 ? 'checked' : ''}><span>${esc(method.label)}</span></label>`).join('')}
+          </div>
+        </div>
+        <div class="modal-callout">${esc(t('wallet.topupNotice'))}</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>${esc(t('cancel'))}</button>
+          <button type="button" class="btn btn-primary" data-action="do-confirm">${icon('wallet', 13)}${esc(t('wallet.topupConfirm'))}</button>
+        </div>`;
+      showModal(t('wallet.topupTitle'), t('wallet.topupSubtitle'), body);
     }
     function findHoldTxForSession(session) {
       if (!session) return null;
@@ -8237,7 +8308,7 @@
           case 'session-tab': event.preventDefault(); sessionsFilter = actionTarget.getAttribute('data-filter') || 'all'; renderApp(); return;
           case 'admin-filter': event.preventDefault(); adminFilter = actionTarget.getAttribute('data-filter') || 'open'; renderApp(); return;
           case 'reset-filters': event.preventDefault(); resetSkillFilters(); return;
-          case 'wallet-topup': event.preventDefault(); topUp(); return;
+          case 'wallet-topup': event.preventDefault(); topUpModal(); return;
           case 'reset': event.preventDefault(); openResetConfirm(); return;
           case 'session-confirm': event.preventDefault(); confirmSession(id); return;
           case 'session-complete': event.preventDefault(); completeSession(id); return;
