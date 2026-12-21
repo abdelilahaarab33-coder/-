@@ -1,4 +1,5 @@
-﻿backup_before_fixes/
+﻿backup_*/
+backups/
 scratch/
 scratch_analyze.js
 *.bak
